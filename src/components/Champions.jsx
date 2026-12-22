@@ -29,13 +29,5 @@ export default function Champions(){
     cargar();
 },[])
 
-return (
-    <ul>
-        {campeones.map((c) => 
-                            <li key ={c.id}> 
-                                {c.name} 
-                                <img src={`${BASE}/cdn/${version}/img/champion/${c.image.full}`} alt="" width={60}/>
-                            </li>)}
-    </ul>
-)
+return {campeones, error,version, BASE};
 }
