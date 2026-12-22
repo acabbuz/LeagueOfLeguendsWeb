@@ -1,14 +1,14 @@
 import Champions from "./Champions";
+import "./card.css" ;
 
 
-
-export default function Card() {
+export default function Cards() {
   const { campeones, version, error, BASE} = Champions();
 
   if (error) return <p>Error: {error}</p>;
 
   return (
-    <div>
+    <div className="tarjeta">
       {campeones.map((c) => (
         <article key={c.id}>
           <img
@@ -16,8 +16,12 @@ export default function Card() {
             alt={c.name}
             width={80}
           />
-          <h2>{c.name}</h2>
-        <h3>{c.title}</h3>
+
+            <h2>{c.name}</h2>
+            <h3>{c.title}</h3>
+            <h3>Dificultad : {c.info.difficulty}</h3>
+
+
         </article>
       ))}
     </div>
