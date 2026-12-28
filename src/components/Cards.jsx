@@ -1,4 +1,5 @@
 import Champions from "./Champions";
+import ChampionCard from "./ChampionCard";
 import "./card.css" ;
 
 
@@ -10,19 +11,7 @@ export default function Cards() {
   return (
     <div className="tarjeta">
       {campeones.map((c) => (
-        <article key={c.id}>
-          <img
-            src={`${BASE}/cdn/${version}/img/champion/${c.image.full}`}
-            alt={c.name}
-            width={80}
-          />
-
-            <h2>{c.name}</h2>
-            <h3>{c.title}</h3>
-            <h3>Dificultad : {c.info.difficulty}</h3>
-
-
-        </article>
+        <ChampionCard campeon={c} key={c.id} BASE={BASE} version={version}/>
       ))}
     </div>
   );
