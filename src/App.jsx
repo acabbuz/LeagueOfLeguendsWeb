@@ -8,8 +8,6 @@ import { ThemeProvider } from './context/ThemeProvider'
 import { CampeonesProvider } from './context/CampeonesProvider';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
     <ThemeProvider>

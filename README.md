@@ -1,16 +1,65 @@
-# React + Vite
+# League of Legends Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web en React que muestra el catálogo completo de campeones de
+League of Legends, con su imagen, título, tipo y dificultad, usando los
+datos oficiales de Data Dragon. Incluye modo claro y oscuro y un contador
+de campeones que se actualiza según los filtros aplicados.
 
-Currently, two official plugins are available:
+## Integrantes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Adrián Cabeza Buzón: estructura del proyecto, carga de campeones desde
+  la API de Data Dragon, tarjetas de campeón, contexto de campeones,
+  contexto de tema con modo claro/oscuro y contador de campeones.
+- Francisco Ángel: buscador en vivo, filtro por rol y formulario
+  para añadir personajes a un equipo. (Pendiente)
 
-## React Compiler
+## Cómo arrancarla
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+npm install
+npm run dev
 
-## Expanding the Oxlint configuration
+## Capturas de pantalla
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+(Pendientes: pantalla principal en modo oscuro, modo claro y detalle de
+las tarjetas.)
+
+## Árbol de componentes
+
+App
+├── ThemeProvider
+│   └── CampeonesProvider
+│       ├── Header (título, contador de campeones y botón de tema)
+│       └── main
+│           └── Cards (lista de campeones)
+│               └── ChampionCard (una tarjeta por campeón, recibe props)
+
+## Contextos
+
+| Contexto | Qué guarda | Qué funciones ofrece | Quién lo usa |
+|---|---|---|---|
+| ThemeContext | El tema actual, 'dark' o 'light' | toggleTheme | Header |
+| CampeonesContext | La lista de campeones, la versión de Data Dragon, el error de carga y la URL base | — (solo lectura) | Header, Cards |
+
+## Requisitos mínimos
+
+- [x] Proyecto Vite + React que arranca con npm install y npm run dev
+- [ ] Al menos 8 componentes, cada uno en su archivo (ahora: Header, Cards, ChampionCard)
+- [x] Sin restos de la plantilla de Vite (pendiente borrar assets y este README original)
+- [x] Componente reutilizable pintado varias veces con props distintas (ChampionCard)
+- [x] Listas con map y key estable (id del campeón)
+- [ ] Colección principal con al menos 5 elementos y 3 campos, con añadir, eliminar y modificar (pendiente: equipo)
+- [x] Valor calculado a partir del estado (contador de campeones)
+- [ ] Filtro o buscador sobre la lista (pendiente: compañero)
+- [x] El estado nunca se muta
+- [ ] Formulario controlado con al menos 3 campos, validación y vaciado al enviar (pendiente)
+- [x] Al menos 2 contextos con Context, Provider y hook con error fuera del Provider
+- [x] value memoizado con useMemo y funciones con useCallback
+- [x] Ningún componente recibe por props algo que ya está en un contexto
+- [ ] Mínimo 6 commits por miembro repartidos en varios días
+
+## Ampliaciones
+
+- [ ] Tercer contexto (equipo)
+- [ ] useReducer en el Provider de la colección principal
+- [ ] Persistencia en localStorage
+- [ ] Diseño adaptado a móvil
