@@ -62,4 +62,4 @@ App
 - [ ] Tercer contexto (equipo)
 - [ ] useReducer en el Provider de la colección principal
 - [ ] Persistencia en localStorage
-- [ ] Diseño adaptado a móvil
+- [x] Diseño adaptado a móvil
