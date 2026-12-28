@@ -1,11 +1,11 @@
-import Champions from "./Champions";
+import {useCampeones} from "../hooks/useCampeones";
 import ChampionCard from "./ChampionCard";
 import "./card.css" ;
 
 
 export default function Cards() {
-  const { campeones, version, error, BASE} = Champions();
-
+ 
+  const { campeones, version, error, BASE } = useCampeones();
   if (error) return <p>Error: {error}</p>;
 
   return (

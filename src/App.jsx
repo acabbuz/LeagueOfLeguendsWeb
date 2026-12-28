@@ -1,18 +1,31 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
-import Champions from './components/Champions'
+
 import Cards from './components/Cards'
+import Header from './components/Header';
+import { ThemeProvider } from './context/ThemeProvider'
+import { CampeonesProvider } from './context/CampeonesProvider';
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
+    <ThemeProvider>
+      <CampeonesProvider>
 
-     <Cards/>
+        <Header/>
+
+            <main>
+              <Cards/>
+            </main>
+    
+      </CampeonesProvider>
+    
+   
+    </ThemeProvider>
+    
     </>
   )
 }

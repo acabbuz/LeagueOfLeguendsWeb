@@ -1,5 +1,5 @@
 
-export default function ChampionCard({campeon,version,BASE}){
+export default function ChampionCard({campeon, version ,BASE}){
     
     return(
         <article key={campeon.id}>
